@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProductList from "./components/ProductList";
+import Panier from "./components/Panier";
 import produits from "./data/products";
 
 export default function App() {
@@ -16,6 +17,10 @@ export default function App() {
     });
   };
 
+  const supprimerDuPanier = (id) => {
+    setPanier((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return (
     <div id="accueil" className="app-container">
       <Header nbArticles={panier.length} />
@@ -26,6 +31,8 @@ export default function App() {
           panier={panier}
           ajouterAuPanier={ajouterAuPanier}
         />
+
+        <Panier panier={panier} supprimerDuPanier={supprimerDuPanier} />
       </main>
 
       <Footer />
