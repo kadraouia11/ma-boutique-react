@@ -1,15 +1,12 @@
-const Header = () => {
+export default function Header() {
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <a href="#top" className="brand">Ma Boutique</a>
-        <nav className="nav">
-          <a href="#products">Produits</a>
-          <a href="#footer">Contact</a>
-        </nav>
-      </div>
+    <header className="header">
+      <div className="brand">Ma Boutique</div>
+      <nav className="nav">
+        <a href="#accueil">Accueil</a>
+        <a href="#produits">Produits</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </header>
   );
-};
-
-export default Header;
+}

@@ -1,18 +1,18 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProductList from "./components/ProductList";
-import { products } from "./data/products";
+import produits from "./data/products";
 
-const App = () => {
+export default function App() {
   return (
-    <div id="top" className="app-shell">
+    <div id="accueil" className="app-container">
       <Header />
+
       <main className="main-content">
-        <ProductList products={products} />
+        <ProductList products={produits} />
       </main>
+
       <Footer />
     </div>
   );
-};
-
-export default App;
+}
