@@ -1,4 +1,8 @@
-export default function ProductCard({ product }) {
+export default function ProductCard({
+  product,
+  estDansPanier,
+  ajouterAuPanier,
+}) {
   return (
     <article className="product-card">
       <div className="product-image-wrapper">
@@ -8,11 +12,33 @@ export default function ProductCard({ product }) {
             <span className="badge badge-stock">Stock limité</span>
           )}
         </div>
-        <img src={product.image} alt={product.name} />
+        <img
+          src={product.image}
+          alt={product.name}
+          onError={(e) => {
+            if (
+              product.fallbackImage &&
+              e.currentTarget.src !== product.fallbackImage
+            ) {
+              e.currentTarget.src = product.fallbackImage;
+            }
+          }}
+        />
       </div>
 
       <h3>{product.name}</h3>
       <p className="product-price">{product.price.toFixed(2)} €</p>
+
+      <div className="card-actions">
+        <button
+          type="button"
+          className="btn-primary"
+          disabled={estDansPanier}
+          onClick={() => ajouterAuPanier(product)}
+        >
+          {estDansPanier ? "Ajouté" : "Ajouter au panier"}
+        </button>
+      </div>
     </article>
   );
 }

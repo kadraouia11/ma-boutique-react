@@ -62,16 +62,20 @@ body {
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 14px;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-image-wrapper {
   position: relative;
+  background: #fff;
+  border-radius: 8px;
 }
 
 .product-image-wrapper img {
   width: 100%;
   height: 200px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 8px;
   display: block;
 }
@@ -104,6 +108,28 @@ body {
 .product-price {
   font-weight: 700;
   margin: 8px 0 0;
+}
+
+.card-actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.btn-primary {
+  width: 100%;
+  border: 1px solid #1d4ed8;
+  background-color: #1d4ed8;
+  color: #fff;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  background-color: #9ca3af;
+  border-color: #9ca3af;
+  cursor: not-allowed;
 }
 
 .footer {
