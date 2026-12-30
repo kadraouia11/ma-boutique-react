@@ -283,4 +283,15 @@ body {
   padding: 16px;
   background-color: #111827;
   color: #fff;
+}@media (max-width: 640px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fav-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
 }
+

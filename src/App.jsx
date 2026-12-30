@@ -1,16 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProductList from "./components/ProductList";
+import Favoris from "./components/Favoris";
 import Panier from "./components/Panier";
 import produits, { categories } from "./data/products";
 
+const chargerDepuisStorage = (cle, valeurParDefaut) => {
+  try {
+    const data = localStorage.getItem(cle);
+    return data ? JSON.parse(data) : valeurParDefaut;
+  } catch {
+    return valeurParDefaut;
+  }
+};
+
 export default function App() {
-  const [panier, setPanier] = useState([]);
-  const [favoris, setFavoris] = useState([]);
+  const [panier, setPanier] = useState(() =>
+    chargerDepuisStorage("ma-boutique-panier", [])
+  );
+  const [favoris, setFavoris] = useState(() =>
+    chargerDepuisStorage("ma-boutique-favoris", [])
+  );
   const [selectedCategory, setSelectedCategory] = useState("Toutes");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOrder, setSortOrder] = useState("default");
+
+  useEffect(() => {
+    localStorage.setItem("ma-boutique-panier", JSON.stringify(panier));
+  }, [panier]);
+
+  useEffect(() => {
+    localStorage.setItem("ma-boutique-favoris", JSON.stringify(favoris));
+  }, [favoris]);
 
   const ajouterAuPanier = (produit) => {
     setPanier((prev) => {
@@ -49,9 +71,13 @@ export default function App() {
       return 0;
     });
 
+  const produitsFavoris = produits.filter((product) =>
+    favoris.includes(product.id)
+  );
+
   return (
     <div id="accueil" className="app-container">
-      <Header nbArticles={panier.length} />
+      <Header nbArticles={panier.length} nbFavoris={favoris.length} />
 
       <main className="main-content">
         <ProductList
@@ -66,6 +92,13 @@ export default function App() {
           onSortChange={setSortOrder}
           panier={panier}
           favoris={favoris}
+          ajouterAuPanier={ajouterAuPanier}
+          basculerFavori={basculerFavori}
+        />
+
+        <Favoris
+          produitsFavoris={produitsFavoris}
+          panier={panier}
           ajouterAuPanier={ajouterAuPanier}
           basculerFavori={basculerFavori}
         />
