@@ -9,6 +9,8 @@ export default function App() {
   const [panier, setPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("Toutes");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortOrder, setSortOrder] = useState("default");
 
   const ajouterAuPanier = (produit) => {
     setPanier((prev) => {
@@ -29,10 +31,23 @@ export default function App() {
     );
   };
 
-  const produitsFiltres =
-    selectedCategory === "Toutes"
-      ? produits
-      : produits.filter((product) => product.category === selectedCategory);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const produitsAffiches = produits
+    .filter((product) => {
+      const matchesCategory =
+        selectedCategory === "Toutes" || product.category === selectedCategory;
+      const matchesQuery =
+        normalizedQuery === "" ||
+        product.name.toLowerCase().includes(normalizedQuery);
+      return matchesCategory && matchesQuery;
+    })
+    .slice()
+    .sort((a, b) => {
+      if (sortOrder === "price-asc") return a.price - b.price;
+      if (sortOrder === "price-desc") return b.price - a.price;
+      return 0;
+    });
 
   return (
     <div id="accueil" className="app-container">
@@ -40,10 +55,15 @@ export default function App() {
 
       <main className="main-content">
         <ProductList
-          products={produitsFiltres}
+          products={produitsAffiches}
+          totalCount={produits.length}
           categories={categories}
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          sortOrder={sortOrder}
+          onSortChange={setSortOrder}
           panier={panier}
           favoris={favoris}
           ajouterAuPanier={ajouterAuPanier}

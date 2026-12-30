@@ -53,11 +53,17 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .products-header h2 {
   margin: 0;
+}
+
+.results-count {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #6b7280;
 }
 
 .category-filter {
@@ -80,6 +86,32 @@ body {
   background-color: #111827;
   border-color: #111827;
   color: #fff;
+}
+
+.search-sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-input,
+.sort-select {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.95rem;
+  background-color: #fff;
+  color: #111827;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.sort-select {
+  min-width: 190px;
 }
 
 .products-grid {
