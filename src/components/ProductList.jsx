@@ -1,6 +1,12 @@
 import ProductCard from "./ProductCard";
 
-export default function ProductList({ products, panier, ajouterAuPanier }) {
+export default function ProductList({
+  products,
+  panier,
+  favoris,
+  ajouterAuPanier,
+  basculerFavori,
+}) {
   return (
     <section id="produits" className="products-section">
       <h2>Nos produits</h2>
@@ -10,7 +16,9 @@ export default function ProductList({ products, panier, ajouterAuPanier }) {
             key={product.id}
             product={product}
             estDansPanier={panier.some((item) => item.id === product.id)}
+            estFavori={favoris.includes(product.id)}
             ajouterAuPanier={ajouterAuPanier}
+            basculerFavori={basculerFavori}
           />
         ))}
       </div>

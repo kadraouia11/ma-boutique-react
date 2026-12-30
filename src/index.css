@@ -113,10 +113,27 @@ body {
 .card-actions {
   margin-top: auto;
   padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heart-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.heart-btn.is-favorite {
+  color: #e11d48;
 }
 
 .btn-primary {
-  width: 100%;
+  flex: 1;
   border: 1px solid #1d4ed8;
   background-color: #1d4ed8;
   color: #fff;

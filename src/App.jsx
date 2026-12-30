@@ -7,6 +7,7 @@ import produits from "./data/products";
 
 export default function App() {
   const [panier, setPanier] = useState([]);
+  const [favoris, setFavoris] = useState([]);
 
   const ajouterAuPanier = (produit) => {
     setPanier((prev) => {
@@ -21,6 +22,12 @@ export default function App() {
     setPanier((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const basculerFavori = (id) => {
+    setFavoris((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
   return (
     <div id="accueil" className="app-container">
       <Header nbArticles={panier.length} />
@@ -29,7 +36,9 @@ export default function App() {
         <ProductList
           products={produits}
           panier={panier}
+          favoris={favoris}
           ajouterAuPanier={ajouterAuPanier}
+          basculerFavori={basculerFavori}
         />
 
         <Panier panier={panier} supprimerDuPanier={supprimerDuPanier} />

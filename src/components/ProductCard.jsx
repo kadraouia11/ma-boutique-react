@@ -1,7 +1,9 @@
 export default function ProductCard({
   product,
   estDansPanier,
+  estFavori,
   ajouterAuPanier,
+  basculerFavori,
 }) {
   return (
     <article className="product-card">
@@ -30,6 +32,15 @@ export default function ProductCard({
       <p className="product-price">{product.price.toFixed(2)} €</p>
 
       <div className="card-actions">
+        <button
+          type="button"
+          className={`heart-btn ${estFavori ? "is-favorite" : ""}`}
+          onClick={() => basculerFavori(product.id)}
+          aria-label="Basculer favori"
+        >
+          {estFavori ? "♥" : "♡"}
+        </button>
+
         <button
           type="button"
           className="btn-primary"
