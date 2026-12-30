@@ -1,14 +1,17 @@
-import ProductCard from "./components/ProductCard";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import ProductList from "./components/ProductList";
 import { products } from "./data/products";
 
 const App = () => {
   return (
-    <main>
-      <h1>Ma Boutique</h1>
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
-    </main>
+    <div id="top" className="app-shell">
+      <Header />
+      <main className="main-content">
+        <ProductList products={products} />
+      </main>
+      <Footer />
+    </div>
   );
 };
 
