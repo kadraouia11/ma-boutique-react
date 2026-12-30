@@ -3,11 +3,12 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProductList from "./components/ProductList";
 import Panier from "./components/Panier";
-import produits from "./data/products";
+import produits, { categories } from "./data/products";
 
 export default function App() {
   const [panier, setPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("Toutes");
 
   const ajouterAuPanier = (produit) => {
     setPanier((prev) => {
@@ -28,13 +29,21 @@ export default function App() {
     );
   };
 
+  const produitsFiltres =
+    selectedCategory === "Toutes"
+      ? produits
+      : produits.filter((product) => product.category === selectedCategory);
+
   return (
     <div id="accueil" className="app-container">
       <Header nbArticles={panier.length} />
 
       <main className="main-content">
         <ProductList
-          products={produits}
+          products={produitsFiltres}
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
           panier={panier}
           favoris={favoris}
           ajouterAuPanier={ajouterAuPanier}

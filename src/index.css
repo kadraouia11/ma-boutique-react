@@ -47,8 +47,39 @@ body {
   padding: 24px;
 }
 
-.products-section h2 {
-  margin-top: 0;
+.products-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.products-header h2 {
+  margin: 0;
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+  color: #111827;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background-color: #111827;
+  border-color: #111827;
+  color: #fff;
 }
 
 .products-grid {
